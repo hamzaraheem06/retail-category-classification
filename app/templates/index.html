@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Category Classifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Retail Category Classifier</h1>
+        <p>Enter a product title and description to predict its category.</p>
+      </header>
+
+      <div class="card">
+        <div class="form-group">
+          <label for="modelSelect">Select Model Pipeline</label>
+          <select id="modelSelect">
+            {% for model in models %}
+            <option value="{{ model }}">{{ model }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="titleInput">Product Title</label>
+          <input
+            type="text"
+            id="titleInput"
+            placeholder="e.g., Apple iPhone 13 Pro Max 128GB"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="descInput">Product Description</label>
+          <textarea
+            id="descInput"
+            rows="4"
+            placeholder="e.g., 6.1-inch Super Retina XDR display, A15 Bionic chip, Pro camera system..."
+          ></textarea>
+        </div>
+
+        <button id="predictBtn">
+          <span class="btn-text">Predict Category</span>
+          <div class="spinner" id="spinner"></div>
+        </button>
+
+        <div id="errorBanner" class="error-banner"></div>
+      </div>
+
+      <div id="resultsContainer" class="results-card hidden">
+        <div class="main-result">
+          <span class="label">Predicted Category</span>
+          <h2 id="mainCategory">-</h2>
+          <div class="confidence-bar-container">
+            <div class="confidence-bar" id="mainConfidenceBar"></div>
+            <span id="mainConfidenceText">0%</span>
+          </div>
+        </div>
+
+        <div class="secondary-results">
+          <h3>Top 3 Likely Categories</h3>
+          <ul id="top3List">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
